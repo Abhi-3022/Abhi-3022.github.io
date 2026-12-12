@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Abhishek Singh Yadav — Deception in LLMs · FLaMe.nlp, IIIT Delhi</title>
+  <meta name="description" content="Abhishek Singh Yadav is a PhD student at the FLaMe.nlp Lab, IIIT Delhi, researching deception in large language models: when models say one thing but represent another, and how to detect it." />
+  <meta name="author" content="Abhishek Singh Yadav" />
+  <meta name="theme-color" content="#0a0a0f" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Abhishek Singh Yadav — Deception in LLMs" />
+  <meta property="og:description" content="PhD student at FLaMe.nlp, IIIT Delhi. Studying when language models deceive, and how to catch them." />
+  <meta property="og:url" content="https://abhi-3022.github.io/" />
+  <meta property="og:image" content="https://abhi-3022.github.io/assets/abhishek-square.jpg" />
+  <meta name="twitter:card" content="summary" />
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0f'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%236ef2c4' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23ff5f7e'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Abhishek Singh Yadav",
+    "jobTitle": "PhD Student, Computer Science",
+    "affiliation": { "@type": "Organization", "name": "FLaMe.nlp Lab, IIIT Delhi" },
+    "alumniOf": ["University of Delhi", "Deen Dayal Upadhyaya College, University of Delhi"],
+    "knowsAbout": ["Deception in Large Language Models", "Natural Language Processing", "Machine Learning", "Interpretability"],
+    "url": "https://abhi-3022.github.io/",
+    "image": "https://abhi-3022.github.io/assets/abhishek-square.jpg",
+    "email": "mailto:meabhishek8965@gmail.com",
+    "sameAs": ["https://github.com/Abhi-3022", "https://www.linkedin.com/in/abhishek-singh-yadav-70724a203/"]
+  }
+  </script>
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
+    <a href="#top" class="brand" aria-label="Back to top">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span>asy<span class="dim">.</span></span>
+    </a>
+    <nav aria-label="Primary">
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu">
+        <span></span><span></span><span class="sr-only">Menu</span>
+      </button>
+      <ul id="menu">
+        <li><a href="#research">Research</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#game">Two Truths</a></li>
+        <li><a href="#contact" class="nav-cta">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="hero" aria-label="Introduction">
+      <div class="field" aria-hidden="true">
+        <div class="layer surface" id="surface"></div>
+        <div class="layer latent" id="latent"></div>
+      </div>
+      <div class="lens" id="lens" aria-hidden="true"><span></span></div>
+
+      <div class="hero-inner">
+        <p class="eyebrow reveal"><span class="pulse"></span> PhD Scholar · FLaMe.nlp Lab · IIIT Delhi</p>
+        <h1 class="hero-title" aria-label="Abhishek Singh Yadav">
+          <span class="line"><span class="scramble" data-text="Abhishek">Abhishek</span></span>
+          <span class="line"><em class="scramble" data-text="Singh Yadav">Singh Yadav</em></span>
+        </h1>
+        <p class="hero-lede reveal">
+          I study <strong>deception in large language models</strong>: the gap between what a model
+          <span class="say">says</span> and what it <span class="know">knows</span>, and how
+          we can catch it when those two come apart.
+        </p>
+        <div class="hero-ctas reveal">
+          <a class="btn btn-primary" href="#research">Explore my research <span aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="#contact">Say hello</a>
+        </div>
+      </div>
+
+      <div class="hud" aria-hidden="true">
+        <div class="hud-row"><span class="hud-k">truth-probe</span><span class="hud-v" id="hudMode">auto-scan</span></div>
+        <div class="hud-row"><span class="hud-k">reading</span><span class="hud-v" id="hudLabel">—</span></div>
+        <div class="hud-text" id="hudText">Move your cursor across the background to read the latent state.</div>
+      </div>
+
+      <a href="#research" class="scroll-cue" aria-label="Scroll to research"><span></span></a>
+    </section>
+
+    <!-- ============ RESEARCH ============ -->
+    <section class="section" id="research">
+      <div class="section-head reveal">
+        <span class="kicker">01 / research</span>
+        <h2>When models <em>mean</em> something<br />other than what they <em>say</em>.</h2>
+      </div>
+
+      <div class="research-grid">
+        <article class="research-lead reveal">
+          <p>
+            Large language models are increasingly asked to act as assistants, agents and advisors.
+            My PhD work at the <strong>FLaMe.nlp Lab, IIIT Delhi</strong> focuses on
+            <strong>deception analysis in LLMs</strong>: understanding when and why a model produces
+            outputs that diverge from its own internal &ldquo;beliefs&rdquo;, and building methods to
+            detect that divergence.
+          </p>
+          <p>
+            Before the PhD, much of my work was about catching <em>human</em> deception online:
+            fake news, racial hoaxes and harmful content in Hindi and code-mixed Hinglish.
+            Now I am turning the same question toward the models themselves.
+          </p>
+        </article>
+
+        <ol class="questions">
+          <li class="q reveal">
+            <span class="q-n">Q1</span>
+            <h3>When do models deceive?</h3>
+            <p>Characterising the settings, incentives and instructions under which LLMs produce knowingly false or misleading outputs.</p>
+          </li>
+          <li class="q reveal">
+            <span class="q-n">Q2</span>
+            <h3>Can we see it inside?</h3>
+            <p>Looking past the text to the model&rsquo;s internal representations to tell honest outputs from deceptive ones.</p>
+          </li>
+          <li class="q reveal">
+            <span class="q-n">Q3</span>
+            <h3>Can we catch and correct it?</h3>
+            <p>Turning those signals into practical detectors and interventions that make models more honest and trustworthy.</p>
+          </li>
+        </ol>
+      </div>
+
+      <div class="tags reveal" aria-label="Research interests">
+        <span>LLM deception &amp; honesty</span>
+        <span>Interpretability</span>
+        <span>AI safety</span>
+        <span>Misinformation detection</span>
+        <span>Code-mixed &amp; low-resource NLP</span>
+        <span>Multimodal learning</span>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="section about" id="about">
+      <div class="about-photo reveal">
+        <figure class="scan">
+          <img src="assets/abhishek.jpg" width="470" height="588" alt="Portrait of Abhishek Singh Yadav" loading="lazy" />
+          <span class="scan-line" aria-hidden="true"></span>
+          <figcaption aria-hidden="true">
+            <span><i class="ok"></i>subject: human</span>
+            <span>honesty: <b>verified</b></span>
+          </figcaption>
+        </figure>
+      </div>
+      <div class="about-text">
+        <span class="kicker reveal">02 / about</span>
+        <h2 class="reveal">Hi, I&rsquo;m Abhishek.</h2>
+        <p class="reveal">
+          I&rsquo;m a PhD student in Computer Science at <strong>IIIT Delhi</strong> (2025&ndash;30), working in the
+          <strong>FLaMe.nlp</strong> lab. I came to research through hands-on NLP: fine-tuning transformers
+          for suicide-intention detection, building fake-news and hoax detectors for Indian languages, and
+          designing multimodal models that read mental-health signals from voice, text and facial cues.
+        </p>
+        <p class="reveal">
+          I did my M.Sc. and B.Sc. (Hons) in Computer Science at the <strong>University of Delhi</strong>,
+          where I also ran the Data Analytics Club and organised a 15-event tech fest. I like problems where
+          the data is messy, the language is mixed, and the answer actually matters.
+        </p>
+        <dl class="facts reveal">
+          <div><dt>Based in</dt><dd>New Delhi, India</dd></div>
+          <div><dt>Lab</dt><dd>FLaMe.nlp, IIIT Delhi</dd></div>
+          <div><dt>Focus</dt><dd>Deception in LLMs</dd></div>
+          <div><dt>Languages I model</dt><dd>English · Hindi · Hinglish</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ============ NUMBERS ============ -->
+    <section class="numbers" aria-label="Highlights">
+      <div class="num reveal"><b>2nd</b><span>rank at the LT-EDI@LDK 2025 shared task on racial-hoax detection</span></div>
+      <div class="num reveal"><b data-count="99.74" data-decimals="2">99.74</b><span>percentile in UGC-NET Dec 2024, qualifying for JRF</span></div>
+      <div class="num reveal"><b data-count="232" data-suffix="K+">232K+</b><span>Reddit posts curated for suicide-intention detection</span></div>
+      <div class="num reveal"><b data-count="80" data-suffix="+">80+</b><span>database schemas handled by my Text-to-SQL system</span></div>
+    </section>
+
+    <!-- ============ EXPERIENCE ============ -->
+    <section class="section" id="experience">
+      <div class="section-head reveal">
+        <span class="kicker">03 / experience</span>
+        <h2>Where I&rsquo;ve <em>built</em> things.</h2>
+      </div>
+
+      <ol class="timeline" id="timeline">
+        <span class="timeline-fill" id="timelineFill" aria-hidden="true"></span>
+
+        <li class="tl reveal">
+          <div class="tl-when">2025 — present</div>
+          <div class="tl-card">
+            <h3>PhD Scholar, Computer Science</h3>
+            <p class="tl-org">FLaMe.nlp Lab · IIIT Delhi</p>
+            <ul>
+              <li>Researching deception analysis in large language models.</li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="tl reveal">
+          <div class="tl-when">2025</div>
+          <div class="tl-card">
+            <h3>AI/ML Research &amp; Development Intern</h3>
+            <p class="tl-org">TLLID India Pvt. Ltd. · Remote</p>
+            <ul>
+              <li>Worked on <em>Multimodal Mental Health Prediction via Voice Biomarkers</em>.</li>
+              <li>Integrated speech, micro-expressions and emotional cues to predict mental-health states.</li>
+              <li>Combined NLP, audio and video feature extraction with deep learning for early stress and anxiety detection.</li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="tl reveal">
+          <div class="tl-when">2025</div>
+          <div class="tl-card">
+            <h3>AI/ML Intern</h3>
+            <p class="tl-org">National Informatics Centre (NIC) · Shastri Park, Delhi</p>
+            <ul>
+              <li>Analysed real-time log data from government websites with ML and statistical techniques to detect anomalies.</li>
+              <li>Used unsupervised learning to uncover hidden patterns and potential threats in large-scale data.</li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="tl reveal">
+          <div class="tl-when">Jan — Jul 2024</div>
+          <div class="tl-card">
+            <h3>Data Analyst Intern</h3>
+            <p class="tl-org">Dusker Education Services · Remote</p>
+            <ul>
+              <li>Scraped and integrated data from an online education platform into a structured MySQL database.</li>
+              <li>Automated quality assessment and data processing with Python.</li>
+              <li>Produced monthly reports on answer quality and expected revenue using SQL and Excel.</li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="tl reveal">
+          <div class="tl-when">Sep — Dec 2023</div>
+          <div class="tl-card">
+            <h3>AI/ML Development Intern</h3>
+            <p class="tl-org">TLLID India Pvt. Ltd. · Remote</p>
+            <ul>
+              <li>Built a suicide-intention detection model from 232,000+ posts collected from r/SuicideWatch.</li>
+              <li>Fine-tuned BERT, ALBERT, BERT Experts, ELECTRA and BERT with Talking-Heads Attention &amp; Gated GELU.</li>
+              <li>Best model reached 90.64% train / 90.27% test accuracy (BERT + Talking-Heads Attention &amp; Gated GELU).</li>
+            </ul>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ============ PROJECTS ============ -->
+    <section class="section" id="projects">
+      <div class="section-head reveal">
+        <span class="kicker">04 / selected work</span>
+        <h2>Catching <em>falsehoods</em>, one model at a time.</h2>
+      </div>
+
+      <div class="cards">
+        <a class="card reveal" href="https://github.com/Abhi-3022/Detecting-Racial-Hoaxes-in-Code-Mixed-Hindi-English-Social-Media-Data" target="_blank" rel="noopener">
+          <div class="card-top">
+            <span class="card-tag">NLP · Shared task · 2nd place</span>
+            <span class="card-arrow" aria-hidden="true">↗</span>
+          </div>
+          <h3>HoaxSense</h3>
+          <p class="card-sub">Detecting racial hoaxes in code-mixed Hindi–English social media</p>
+          <p>Fine-tuned HinGe-BERT (from <code>l3cube-pune/hing-bert</code>) on Hinglish YouTube comments with sequential fine-tuning: THAR (anti-religious bias) first, then HoaxMixPlus. Balanced classes with oversampling, paraphrasing and back-translation.</p>
+          <div class="card-metric"><b>73%</b><span>macro-F1 · ranked 2nd at LT-EDI@LDK 2025</span></div>
+          <ul class="stack"><li>PyTorch</li><li>HF Transformers</li><li>Hing-BERT</li><li>scikit-learn</li></ul>
+        </a>
+
+        <a class="card reveal" href="https://github.com/Abhi-3022/Fake_News_Detection_in_hindi_Language" target="_blank" rel="noopener">
+          <div class="card-top">
+            <span class="card-tag">NLP · Agentic AI</span>
+            <span class="card-arrow" aria-hidden="true">↗</span>
+          </div>
+          <h3>LokSatya</h3>
+          <p class="card-sub">Fake-news detection in Hindi</p>
+          <p>A hybrid CNN + BiLSTM classifier with Facebook&rsquo;s fastText embeddings, beating baseline benchmarks by 7%. A real-time variant uses OpenAI Swarm agents with Serper tools for multi-agent search, fact-checking and intent analysis.</p>
+          <div class="card-metric"><b>75%</b><span>F1 · +7% over baselines</span></div>
+          <ul class="stack"><li>TensorFlow</li><li>Keras</li><li>fastText</li><li>Swarm</li></ul>
+        </a>
+
+        <a class="card reveal" href="https://github.com/Abhi-3022/NaturalSQL-Text-to-SQL" target="_blank" rel="noopener">
+          <div class="card-top">
+            <span class="card-tag">LLM · RAG</span>
+            <span class="card-arrow" aria-hidden="true">↗</span>
+          </div>
+          <h3>NaturalSQL</h3>
+          <p class="card-sub">Text-to-SQL query generator</p>
+          <p>Gemini-powered Text-to-SQL with schema-specific prompt engineering and few-shot learning. BAAI sentence embeddings in a FAISS vector store retrieve the relevant schema, enabling context-aware SQL generation.</p>
+          <div class="card-metric"><b>80+</b><span>database schemas supported</span></div>
+          <ul class="stack"><li>Gemini API</li><li>FAISS</li><li>BAAI embeddings</li><li>Prompting</li></ul>
+        </a>
+      </div>
+
+      <p class="more reveal"><a href="https://github.com/Abhi-3022?tab=repositories" target="_blank" rel="noopener">More on GitHub <span aria-hidden="true">→</span></a></p>
+    </section>
+
+    <!-- ============ TWO TRUTHS AND A LIE ============ -->
+    <section class="section game" id="game">
+      <div class="section-head reveal">
+        <span class="kicker">05 / interactive</span>
+        <h2>Two truths &amp; a <em>lie</em>.</h2>
+        <p class="section-sub">Deception detection is my job. Let&rsquo;s see how you do. Pick the statement about me that is false.</p>
+      </div>
+
+      <div class="game-box reveal" id="gameBox">
+        <div class="game-meta">
+          <span>round <b id="gRound">1</b>/<span id="gTotal">3</span></span>
+          <span>score <b id="gScore">0</b></span>
+        </div>
+        <div class="game-options" id="gOptions" role="group" aria-label="Pick the lie"></div>
+        <p class="game-feedback" id="gFeedback" aria-live="polite"></p>
+        <button class="btn btn-ghost game-next" id="gNext" hidden>Next round <span aria-hidden="true">→</span></button>
+      </div>
+    </section>
+
+    <!-- ============ ACHIEVEMENTS + EDUCATION ============ -->
+    <section class="section split" id="achievements">
+      <div>
+        <span class="kicker reveal">06 / achievements</span>
+        <h2 class="reveal">Milestones.</h2>
+        <ul class="list">
+          <li class="reveal"><span class="yr">2025</span><div><b>2nd rank</b>, LT-EDI@LDK 2025 shared task on detecting racial hoaxes in code-mixed Hindi–English social media (CodaLab)</div></li>
+          <li class="reveal"><span class="yr">2025</span><div>Qualified <b>GATE Data Science &amp; AI</b> 2025 (score 522/1000)</div></li>
+          <li class="reveal"><span class="yr">2024</span><div>Qualified <b>UGC-NET Dec 2024</b> for JRF &amp; Assistant Professorship (99.74 percentile)</div></li>
+          <li class="reveal"><span class="yr">2024–25</span><div><b>Second runner-up</b>, Hire-a-thon by Involead × Geek Room, among 890 participants</div></li>
+          <li class="reveal"><span class="yr">2021–22</span><div><b>1st in college</b>, University Examination (Third Semester)</div></li>
+          <li class="reveal"><span class="yr">2020–21</span><div><b>2nd in college</b>, University Examination (Second Semester)</div></li>
+        </ul>
+
+        <h3 class="sub-h reveal">Leadership</h3>
+        <ul class="list">
+          <li class="reveal"><span class="yr">2022–23</span><div><b>President</b>, Data Analytics Club, DDUC: led 10+ workshops, datathons and events</div></li>
+          <li class="reveal"><span class="yr">2022–23</span><div><b>Vice-President</b>, Sanganika (Dept. of CS, DDUC): organised &ldquo;Tech Marathon&rsquo;23&rdquo;, a 15-event tech fest</div></li>
+        </ul>
+      </div>
+
+      <div id="education">
+        <span class="kicker reveal">07 / education</span>
+        <h2 class="reveal">Education.</h2>
+        <ul class="edu">
+          <li class="reveal">
+            <span class="yr">2025–30</span>
+            <div><b>Ph.D., Computer Science</b><span>IIIT Delhi · FLaMe.nlp Lab</span></div>
+          </li>
+          <li class="reveal">
+            <span class="yr">2023–25</span>
+            <div><b>M.Sc. Computer Science</b><span>Department of Computer Science, University of Delhi · CGPA 7.52</span></div>
+          </li>
+          <li class="reveal">
+            <span class="yr">2020–23</span>
+            <div><b>B.Sc. (Hons) Computer Science</b><span>Deen Dayal Upadhyaya College, University of Delhi · CGPA 8.892</span></div>
+          </li>
+          <li class="reveal">
+            <span class="yr">2019–20</span>
+            <div><b>Class XII (CBSE), Science</b><span>Kendriya Vidyalaya Old Cantt, Allahabad · 94%</span></div>
+          </li>
+          <li class="reveal">
+            <span class="yr">2017–18</span>
+            <div><b>Class X (CBSE)</b><span>Kendriya Vidyalaya Old Cantt, Allahabad · 91.4%</span></div>
+          </li>
+        </ul>
+
+        <h3 class="sub-h reveal">Certifications</h3>
+        <ul class="certs reveal">
+          <li>Machine Learning Specialization <span>DeepLearning.AI</span></li>
+          <li>Deep Learning Specialization <span>DeepLearning.AI</span></li>
+          <li>Generative AI with Large Language Models <span>DeepLearning.AI</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ SKILLS MARQUEE ============ -->
+    <section class="skills" aria-label="Skills">
+      <div class="marquee" aria-hidden="true">
+        <div class="track">
+          <span>Python</span><i>✦</i><span>PyTorch</span><i>✦</i><span>HF Transformers</span><i>✦</i><span>TensorFlow</span><i>✦</i><span>Keras</span><i>✦</i><span>scikit-learn</span><i>✦</i><span>LLM fine-tuning</span><i>✦</i><span>RAG</span><i>✦</i><span>Agentic AI</span><i>✦</i><span>LangChain</span><i>✦</i><span>CrewAI</span><i>✦</i><span>Swarm</span><i>✦</i><span>FAISS</span><i>✦</i><span>OpenCV</span><i>✦</i><span>Streamlit</span><i>✦</i><span>SQL</span><i>✦</i><span>Pandas</span><i>✦</i><span>NumPy</span><i>✦</i><span>Power BI</span><i>✦</i><span>Java</span><i>✦</i><span>C++</span><i>✦</i>
+        </div>
+        <div class="track reverse">
+          <span>Deception detection</span><i>◆</i><span>Interpretability</span><i>◆</i><span>NLP</span><i>◆</i><span>Code-mixed text</span><i>◆</i><span>Fake-news detection</span><i>◆</i><span>Multimodal learning</span><i>◆</i><span>Prompt engineering</span><i>◆</i><span>Web scraping</span><i>◆</i><span>Data visualisation</span><i>◆</i><span>Anomaly detection</span><i>◆</i><span>Unsupervised learning</span><i>◆</i>
+        </div>
+      </div>
+      <p class="sr-only">Skills: Python, SQL, Java, C++, PyTorch, Hugging Face Transformers, TensorFlow, Keras, scikit-learn, LLM fine-tuning, RAG, agentic AI, LangChain, CrewAI, Swarm, FAISS, OpenCV, Streamlit, Pandas, NumPy, Matplotlib, Seaborn, Plotly, Power BI, Excel.</p>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section contact" id="contact">
+      <span class="kicker reveal">08 / contact</span>
+      <h2 class="contact-title reveal">Let&rsquo;s talk about<br /><em>honest machines.</em></h2>
+      <p class="reveal">Open to research collaborations, discussions on LLM honesty and safety, and NLP for Indian languages.</p>
+      <a class="mail reveal" href="mailto:meabhishek8965@gmail.com">meabhishek8965@gmail.com</a>
+      <div class="socials reveal">
+        <a href="https://github.com/Abhi-3022" target="_blank" rel="noopener" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+          <span>GitHub</span>
+        </a>
+        <a href="https://www.linkedin.com/in/abhishek-singh-yadav-70724a203/" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+          <span>LinkedIn</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>© <span id="year">2026</span> Abhishek Singh Yadav</span>
+    <span class="dim">Built with plain HTML, CSS &amp; JS. No models were deceived in the making of this site.</span>
+  </footer>
+
+  <script src="main.js" defer></script>
+</body>
+</html>
